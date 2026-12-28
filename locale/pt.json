@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Transição suave entre sessões",
-    "description": "Quando você troca de sessão, o título e a seleção na barra lateral mudam primeiro. As mensagens aparecem gradualmente em 100 ms, a menos que você tenha ativado a redução de movimento no sistema."
+    "description": "Quando você troca de sessão, o título e a seleção na barra lateral mudam primeiro. As mensagens aparecem gradualmente em 160 ms, a menos que você tenha ativado a redução de movimento no sistema."
   }
 }

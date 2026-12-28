@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Fondu au changement de session",
-    "description": "Quand vous changez de session, le titre et la sélection dans la barre latérale se mettent à jour en premier. Les messages apparaissent ensuite en fondu sur 100 ms, sauf si vous avez activé la réduction des animations dans le système."
+    "description": "Quand vous changez de session, le titre et la sélection dans la barre latérale se mettent à jour en premier. Les messages apparaissent ensuite en fondu sur 160 ms, sauf si vous avez activé la réduction des animations dans le système."
   }
 }

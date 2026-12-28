@@ -25,11 +25,15 @@ test('one removable layer follows the host slot, including late declaration', ()
   ctx.assertClean()
 })
 
+const focusOnMount = (node: HTMLElement | null) => node?.focus()
+
 interface Occurrence {
   variant?: string
   hero?: boolean
   view?: 'chat' | 'loading' | 'trajectory'
   key?: string
+  draft?: string
+  request?: string
 }
 
 function setup(t: TestContext) {
@@ -47,8 +51,8 @@ function setup(t: TestContext) {
   Object.defineProperty(window.HTMLElement.prototype, 'animate', {
     configurable: true,
     value(this: HTMLElement, frames: Keyframe[], options: KeyframeAnimationOptions) {
-      assert.deepEqual(frames, [{ opacity: 0.72 }, { opacity: 1 }])
-      assert.equal(options.duration, 100)
+      assert.deepEqual(frames, [{ opacity: 0 }, { opacity: 1 }])
+      assert.equal(options.duration, 160)
       assert.equal(options.easing, 'ease-out')
       const animation = { target: this, cancelled: false, cancel() { this.cancelled = true } }
       animations.push(animation)
@@ -63,7 +67,9 @@ function setup(t: TestContext) {
     Reflect.deleteProperty(window.HTMLElement.prototype, 'animate')
   })
 
-  const show = (id: string, { variant = 'main', hero = false, view = 'chat', key = id }: Occurrence = {}) => {
+  const show = (id: string, {
+    variant = 'main', hero = false, view = 'chat', key = id, draft = '', request,
+  }: Occurrence = {}) => {
     const contents = view === 'trajectory' ? h('div', null, 'trace') : h('div', { 'data-chat-flow': '' },
       view === 'chat' ? h('div', { 'data-chat-node-key': id }, id) : null,
     )
@@ -71,14 +77,34 @@ function setup(t: TestContext) {
       h('section', { key, 'data-conversation-variant': variant, 'data-conversation-session': id },
         h('header', null, id),
         h(Frame, { hero },
-          h('div', { 'data-slot': 'conversation.view' }, h('div', { 'data-slot-item': '' }, contents)),
-          h('input', { 'data-composer-input': '', autoFocus: true }),
+          h('div', { 'data-conversation-scroll': '', className: 'port', style: { '--dsh-chat-end-inset': '285px' } },
+            h('div', { 'data-slot': 'conversation.view' }, h('div', { 'data-slot-item': '' }, contents,
+              h('div', { 'data-chat-aside': '' }, `panel ${id}`),
+            )),
+            h('div', { 'data-composer-seat': '' }, h('div', { 'data-slot': 'conversation.composer' },
+              h('div', {
+                'data-chain-overlay-fallback': 'conversation.composer',
+                style: { display: request === undefined ? 'contents' : 'none' },
+              },
+                h('div', { 'data-slot': 'conversation.input.dock' }, `queue ${id}`),
+                h('div', { 'data-composer-overlay': '' }, `menu ${id}`),
+                h('div', { 'data-slot': 'conversation.input.attachments' }, `file ${id}`),
+                h('div', {
+                  'data-composer-input': '', contentEditable: true, tabIndex: 0, ref: focusOnMount,
+                  suppressContentEditableWarning: true,
+                }, h('p', null, draft)),
+                h('button', null, 'Send'),
+              ),
+              request,
+            )),
+          ),
         ),
       ),
     ))
   }
   const query = (selector: string) => root.container.querySelector<HTMLElement>(selector)
-  const composer = () => query('[data-composer-input]')
+  const composer = () => query('[data-composer-input]:not([data-session-fade-picture] *)')
+  const picture = () => query('[data-session-fade-picture]')
   const type = () => roots.act(() => {
     const event = new window.KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 'x' })
     document.activeElement?.dispatchEvent(event)
@@ -87,7 +113,7 @@ function setup(t: TestContext) {
   const paint = () => roots.act(async () => {
     await new Promise<void>(resolve => window.requestAnimationFrame(() => window.setTimeout(resolve, 0)))
   })
-  return { animations, composer, media, paint, query, roots, show, type }
+  return { animations, composer, media, paint, picture, query, roots, show, type }
 }
 
 test('home, embedded, unknown, initial and same-session mounts bypass the delay', t => {
@@ -123,6 +149,57 @@ test('only the last selected conversation mounts after a paint, and a later swit
   assert.ok(composer())
   show('d')
   assert.equal(animations[0].cancelled, true)
+})
+
+test('the composer and the panel stay in view until the next conversation mounts, without the old messages or draft', async t => {
+  const { show, composer, paint, picture, query } = setup(t)
+  show('a', { draft: 'unsent' })
+  assert.ok(!picture())
+  show('b')
+  const copy = picture()
+  assert.ok(copy && !composer())
+  assert.equal(copy.textContent, 'panel aSend')
+  assert.ok(!copy.querySelector('[data-chat-flow]'))
+  assert.equal(copy.className, 'port')
+  assert.equal(copy.style.getPropertyValue('--dsh-chat-end-inset'), '285px')
+  assert.ok(copy.hasAttribute('inert') && copy.getAttribute('aria-hidden') === 'true')
+  assert.ok(!copy.querySelector('[contenteditable="true"]'))
+  assert.ok([...copy.querySelectorAll<HTMLElement>('*')].every(node => node.style.animation === 'none'))
+  await paint()
+  assert.ok(!picture())
+  assert.ok(composer())
+  assert.equal(query('[data-chat-aside]')?.textContent, 'panel b')
+})
+
+test('the picture carries over when the user switches again before the paint', async t => {
+  const { show, picture, paint, query } = setup(t)
+  show('a')
+  show('b')
+  show('c')
+  assert.equal(picture()?.textContent, 'panel aSend')
+  assert.equal(document.querySelectorAll('[data-session-fade-picture]').length, 1)
+  await paint()
+  assert.ok(!picture())
+  assert.equal(query('[data-chat-flow]')?.textContent, 'c')
+})
+
+test('a pending request leaves with its conversation, and the composer it covered returns', t => {
+  const { show, picture } = setup(t)
+  show('a', { request: 'approve a?' })
+  show('b')
+  const composer = picture()?.querySelector<HTMLElement>('[data-chain-overlay-fallback]')
+  assert.equal(composer?.style.display, 'contents')
+  assert.equal(picture()?.textContent, 'panel aSend')
+})
+
+test('a picture is only for the switch that directly follows', async t => {
+  const { show, picture, roots } = setup(t)
+  show('a')
+  show('home', { hero: true })
+  assert.ok(!picture())
+  await roots.act(async () => {})
+  show('b')
+  assert.ok(!picture())
 })
 
 test('first key mounts the destination composer synchronously without replay or a second timer', async t => {

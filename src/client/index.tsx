@@ -4,6 +4,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { pictureOf } from './picture.js'
 
 export const inject = ['slots']
 const slot = 'conversation.hero.frame'
@@ -60,8 +61,9 @@ function fadeContent(frame: HTMLElement, finish: () => void) {
     }
     if (!flow.querySelector(message)) return
     observer.disconnect()
-    animation = flow.animate([{ opacity: 0.72 }, { opacity: 1 }], {
-      id: 'dsh-session-fade-in', duration: 100, easing: 'ease-out',
+    // Start from the blank the wait left behind, so the first message frame is not a jump.
+    animation = flow.animate([{ opacity: 0 }, { opacity: 1 }], {
+      id: 'dsh-session-fade-in', duration: 160, easing: 'ease-out',
     })
     animation.onfinish = finish
     animation.oncancel = finish
@@ -84,13 +86,23 @@ function fadeContent(frame: HTMLElement, finish: () => void) {
   }
 }
 
-/** DSH remounts the frame per session. Remember only the last main selection in this document. */
+/** DSH remounts the frame per session. Remember only the last main selection in each document. */
 function createFrame() {
   const previous = new WeakMap<Document, string>()
+  let left: HTMLElement | undefined
   return function SessionFrame({ children, hero }: FrameProps) {
     const frame = useRef<HTMLDivElement>(null)
     const [phase, setPhase] = useState<Phase>(hero ? 'idle' : 'pending')
     const switching = useRef<boolean | undefined>(undefined)
+    useLayoutEffect(() => {
+      const node = frame.current
+      if (hero || node?.closest<HTMLElement>('[data-conversation-variant]')?.dataset.conversationVariant !== 'main') return
+      return () => {
+        // React runs this before it detaches the old conversation, then mounts the next one in the same task.
+        left = pictureOf(node)
+        queueMicrotask(() => { left = undefined })
+      }
+    }, [hero])
     useLayoutEffect(() => {
       const body = frame.current?.closest<HTMLElement>('[data-conversation-variant]')
       if (body?.dataset.conversationVariant !== 'main') {
@@ -106,7 +118,16 @@ function createFrame() {
         setPhase('idle')
         return
       }
-      return afterPaint(doc.defaultView, () => setPhase('enter'))
+      const picture = left?.ownerDocument === doc ? left : undefined
+      if (picture) frame.current?.append(picture)
+      const cancel = afterPaint(doc.defaultView, () => {
+        picture?.remove()
+        setPhase('enter')
+      })
+      return () => {
+        cancel()
+        picture?.remove()
+      }
     }, [])
     useLayoutEffect(() => {
       if (phase === 'enter' && frame.current) return fadeContent(frame.current, () => setPhase('idle'))

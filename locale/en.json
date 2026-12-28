@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Session fade",
-    "description": "When you switch sessions, the title and sidebar selection update first. Messages then fade in over 100 ms unless you’ve enabled reduced motion in your system settings.",
+    "description": "When you switch sessions, the title and sidebar selection update first. Messages then fade in over 160 ms unless you’ve enabled reduced motion in your system settings.",
     "detail": "docs/DETAIL.md"
   }
 }

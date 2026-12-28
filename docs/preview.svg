@@ -75,7 +75,7 @@
   </g>
   <g transform="translate(32 42)">
     <use href="#fade-session"/>
-    <use href="#fade-messages" opacity=".72"/>
+    <use href="#fade-messages" opacity=".32"/>
   </g>
   <g stroke="#4162C8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M303 141L312 150L303 159" opacity=".32"/>

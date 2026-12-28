@@ -1,1 +1,1 @@
-![The title and sidebar selection stay clear as the messages fade from 72% to 100% opacity.](preview.svg)
+![The title, sidebar and composer stay in place as the messages fade in.](preview.svg)
