@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Fundido al cambiar de sesión",
+    "description": "Al cambiar de sesión, primero se actualizan el título y la selección en la barra lateral. Los mensajes aparecen gradualmente en 100 ms, salvo que haya activado la opción de reducir el movimiento en el sistema."
+  }
+}

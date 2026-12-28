@@ -1,0 +1,5 @@
+# Activates the bundle. The Host half is inert; the Client half ships through
+# package.json `dsh.client` and carries Session fade.
+- insert:
+    - id: dsh-session-fade
+      name: '@miorin/dsh-session-fade'

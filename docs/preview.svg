@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <defs>
+    <linearGradient id="fade-paper" x1="0" y1="0" x2="640" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E5F5FF"/>
+      <stop offset=".5" stop-color="#E9EEFF"/>
+      <stop offset="1" stop-color="#D7DDFD"/>
+    </linearGradient>
+    <linearGradient id="fade-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#4381E8"/>
+      <stop offset="1" stop-color="#4057C5"/>
+    </linearGradient>
+    <linearGradient id="fade-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#83B6FF"/>
+      <stop offset="1" stop-color="#FBE4DE"/>
+    </linearGradient>
+    <clipPath id="fade-canvas">
+      <rect width="640" height="300" rx="22"/>
+    </clipPath>
+    <clipPath id="fade-landscape">
+      <rect width="148" height="48" rx="8"/>
+    </clipPath>
+
+    <g id="fade-session">
+      <rect x="2" y="7" width="252" height="216" rx="17" fill="#394C94" opacity=".07"/>
+      <rect y="3" width="256" height="216" rx="17" fill="#394C94" opacity=".08"/>
+      <rect width="256" height="216" rx="17" fill="#FFF"/>
+      <path d="M17 0H76V216H17A17 17 0 0 1 0 199V17A17 17 0 0 1 17 0Z" fill="#F4F7FD"/>
+      <path d="M76 0V216M76 41H256" stroke="#DDE4F2"/>
+      <rect width="256" height="216" rx="17" stroke="#BBC9E9"/>
+
+      <path d="M15 15h5l2 2h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" fill="#8296BC"/>
+      <path d="M39 21H59" stroke="#637799" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#A8B7D0">
+        <circle cx="18" cy="56" r="3"/>
+        <circle cx="18" cy="116" r="3"/>
+        <circle cx="18" cy="146" r="3"/>
+        <circle cx="18" cy="176" r="3"/>
+      </g>
+      <path d="M30 56H58M30 116H53M30 146H60M30 176H47" stroke="#A8B7D0" stroke-width="5" stroke-linecap="round"/>
+      <rect x="7" y="73" width="62" height="26" rx="8" fill="#D9E6FF"/>
+      <circle cx="18" cy="86" r="3.5" fill="#4162C8"/>
+      <path d="M30 86H55" stroke="#4162C8" stroke-width="6" stroke-linecap="round"/>
+
+      <path d="M96 21H171" stroke="#263966" stroke-width="8" stroke-linecap="round"/>
+      <g fill="#7486A6">
+        <circle cx="224" cy="21" r="1.8"/>
+        <circle cx="231" cy="21" r="1.8"/>
+        <circle cx="238" cy="21" r="1.8"/>
+      </g>
+      <rect x="90" y="179" width="152" height="25" rx="12.5" stroke="#D0D9EA" stroke-width="1.5"/>
+      <path d="M100 191.5H108M104 187.5V195.5" stroke="#8394B3" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="229" cy="191.5" r="9" fill="#E0E7F3"/>
+      <path d="M229 195V188M226 191L229 188L232 191" stroke="#617598" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g id="fade-messages">
+      <rect x="125" y="54" width="115" height="27" rx="13.5" fill="url(#fade-blue)"/>
+      <path d="M141 67.5H187M197 67.5H222" stroke="#FFF" stroke-width="5" stroke-linecap="round"/>
+      <path d="M95 96H164M174 96H223M95 107H188" stroke="#354871" stroke-width="5" stroke-linecap="round"/>
+      <g transform="translate(92 119)" clip-path="url(#fade-landscape)">
+        <rect width="148" height="48" fill="url(#fade-sky)"/>
+        <circle cx="105" cy="19" r="10" fill="#FFF0BC"/>
+        <path d="M0 30Q18 14 39 23T81 22Q95 14 120 25T148 23V48H0Z" fill="#8697EA"/>
+        <path d="M0 23Q17 13 35 20C68 34 79 40 111 26Q136 15 148 19V48H0Z" fill="#506BCC"/>
+        <path d="M0 29Q16 24 47 35C92 51 125 22 148 25V48H0Z" fill="#2B408D"/>
+      </g>
+    </g>
+  </defs>
+
+  <g clip-path="url(#fade-canvas)">
+    <rect width="640" height="300" fill="url(#fade-paper)"/>
+    <path d="M0 69C153-23 239 69 379 31Q470 5 521 0H0Z" fill="#FFF" opacity=".48"/>
+    <path d="M0 221C173 154 219 303 399 258S565 179 640 203V300H0Z" fill="#A2C9FA" opacity=".32"/>
+    <path d="M0 253C142 198 208 305 382 278S546 216 640 231V300H0Z" fill="#8798EA" opacity=".22"/>
+  </g>
+  <g transform="translate(32 42)">
+    <use href="#fade-session"/>
+    <use href="#fade-messages" opacity=".72"/>
+  </g>
+  <g stroke="#4162C8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M303 141L312 150L303 159" opacity=".32"/>
+    <path d="M315 141L324 150L315 159" opacity=".64"/>
+    <path d="M327 141L336 150L327 159"/>
+  </g>
+  <g transform="translate(352 42)">
+    <use href="#fade-session"/>
+    <use href="#fade-messages"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Einblenden beim Sitzungswechsel",
+    "description": "Beim Sitzungswechsel ändern sich zuerst der Titel und die Auswahl in der Seitenleiste. Anschließend werden die Nachrichten in 100 ms eingeblendet, es sei denn, Sie haben die Animationen in den Systemeinstellungen reduziert."
+  }
+}

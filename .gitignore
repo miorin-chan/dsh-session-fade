@@ -1,0 +1,10 @@
+/node_modules/
+/index.js
+/client.js
+/client.js.map
+/lib/
+/scripts/build.mjs
+/scripts/sync-types.mjs
+/AGENTS.local.md
+/CLAUDE.local.md
+*.tgz
