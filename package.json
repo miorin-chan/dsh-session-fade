@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-session-fade",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "When you switch sessions, the new conversation fades in.",
   "type": "module",

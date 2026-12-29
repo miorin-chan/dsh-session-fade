@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-12-29
+
+- Add atlas settings declaration.
+
 ## 0.1.0 — 2026-12-29
 
 - Initial public release for the DSH 0.4.0 release line.
