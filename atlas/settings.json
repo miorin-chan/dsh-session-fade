@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "owner": "@miorin/dsh-session-fade",
+  "items": [
+    {
+      "id": "enabled",
+      "control": "switch",
+      "group": "@miorin/dsh-atlas-profile#layout",
+      "surface": [
+        "chat"
+      ],
+      "keywords": {
+        "en": [
+          "transition",
+          "animation",
+          "switch"
+        ],
+        "zh": [
+          "动画",
+          "转场",
+          "切换会话",
+          "闪烁"
+        ]
+      },
+      "title": {
+        "de": "Einblenden beim Sitzungswechsel",
+        "en": "Session fade",
+        "es": "Fundido al cambiar de sesión",
+        "fr": "Fondu au changement de session",
+        "ja": "セッション切り替え時のフェードイン",
+        "pt": "Transição suave entre sessões",
+        "ru": "Плавное переключение сеансов",
+        "zh": "会话切换淡入"
+      },
+      "options": [
+        {
+          "id": "on",
+          "label": {
+            "de": "Ein",
+            "en": "On",
+            "es": "Activado",
+            "fr": "Activé",
+            "ja": "オン",
+            "pt": "Ativado",
+            "ru": "Вкл.",
+            "zh": "开启"
+          },
+          "target": {
+            "enabled": true
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "de": "Aus",
+            "en": "Off",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "ja": "オフ",
+            "pt": "Desativado",
+            "ru": "Выкл.",
+            "zh": "关闭"
+          },
+          "target": {
+            "enabled": false
+          }
+        }
+      ]
+    }
+  ]
+}
