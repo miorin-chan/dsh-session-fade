@@ -6,7 +6,9 @@ import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { pictureOf } from './picture.js'
 
-export const inject = ['slots']
+export const inject = ['slots'] satisfies (keyof Context)[]
+type PluginContext = Pick<Context, (typeof inject)[number] | 'effect'>
+
 const slot = 'conversation.hero.frame'
 type FrameProps = PropsWithChildren<PropsRuntime<typeof slot>>
 type Phase = 'pending' | 'enter' | 'idle'
@@ -138,7 +140,7 @@ function createFrame() {
   }
 }
 
-export function apply(ctx: Context): void {
+export function apply(ctx: PluginContext): void {
   ctx.effect(() => ctx.slots.inject(slot, () =>
     ctx.slots.register({ name: slot, id: 'dsh-session-fade' }, createFrame()),
   ))
