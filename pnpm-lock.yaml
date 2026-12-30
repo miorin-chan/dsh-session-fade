@@ -9,17 +9,17 @@ importers:
   .:
     devDependencies:
       '@deepseek-ai/cordis':
-        specifier: 4.3.0
-        version: 4.3.0(@deepseek-ai/cordis-plugin-include@1.3.0)(@deepseek-ai/cordis-plugin-loader@1.3.0)
+        specifier: 4.3.1-alpha.1
+        version: 4.3.1-alpha.1
       '@deepseek-ai/dsh-client-ui-conversation':
-        specifier: 0.4.0-rc.1
-        version: 0.4.0-rc.1(@deepseek-ai/cordis@4.3.0)
+        specifier: 0.4.1-alpha.1
+        version: 0.4.1-alpha.1(@deepseek-ai/cordis@4.3.1-alpha.1)
       '@deepseek-ai/dsh-client-ui-renderer':
-        specifier: 0.4.0-rc.1
-        version: 0.4.0-rc.1(@deepseek-ai/cordis@4.3.0)
+        specifier: 0.4.1-alpha.1
+        version: 0.4.1-alpha.1(@deepseek-ai/cordis@4.3.1-alpha.1)
       '@deepseek-ai/dsh-client-ui-slots':
-        specifier: 0.4.0-rc.1
-        version: 0.4.0-rc.1(@deepseek-ai/cordis@4.3.0)
+        specifier: 0.4.1-alpha.1
+        version: 0.4.1-alpha.1(@deepseek-ai/cordis@4.3.1-alpha.1)
       '@miorin/dsh-plugin-test-kit':
         specifier: 0.1.1
         version: 0.1.1(jsdom@26.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -81,53 +81,38 @@ packages:
     resolution: {integrity: sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==}
     engines: {node: '>=18'}
 
-  '@deepseek-ai/cordis-plugin-include@1.3.0':
-    resolution: {integrity: sha512-hDqpFKYACr4r6FOPUUCFUIBJiGlT3nohlwRap9tGg3R8NDqSF93oXmCLrgWo6HaF+LZu6upaiidjnLLZK72Lyg==}
-    peerDependencies:
-      '@deepseek-ai/cordis': ~4.3.0
-      '@deepseek-ai/cordis-plugin-loader': ~1.3.0
-
-  '@deepseek-ai/cordis-plugin-loader@1.3.0':
-    resolution: {integrity: sha512-nuzY3Td6Lx8zSKci2/M7/BTqux+M8PTP1zhVTFpkSTWHcdXsSwl2iaVRu+4UzqKITf8mDbu2Cmrq1rlwyOCoiA==}
-    peerDependencies:
-      '@deepseek-ai/cordis': ~4.3.0
-      node-addon-require-builtin: ^0.1.10
-    peerDependenciesMeta:
-      node-addon-require-builtin:
-        optional: true
-
-  '@deepseek-ai/cordis@4.3.0':
-    resolution: {integrity: sha512-oVKaSWrYDQ3W/KBWOXI7cdr4fBOODBP1liIwLc7QsXP1iJ4otXBGinqWgq/dHy5FmaTqkiZ2XjNYNBzg/fivNw==}
+  '@deepseek-ai/cordis@4.3.1-alpha.1':
+    resolution: {integrity: sha512-DKhPzEvtYnYzfUOPBNPE2t/RAgqPwIC8/vMztZnluavG864/cG0gWkVPnutbKflPoVVUkmHGBgl8Tqbh6C965Q==}
     hasBin: true
     peerDependencies:
-      '@deepseek-ai/cordis-plugin-include': ~1.3.0
-      '@deepseek-ai/cordis-plugin-loader': ~1.3.0
+      '@deepseek-ai/cordis-plugin-include': ~1.3.1-alpha.1
+      '@deepseek-ai/cordis-plugin-loader': ~1.3.1-alpha.1
     peerDependenciesMeta:
       '@deepseek-ai/cordis-plugin-include':
         optional: true
       '@deepseek-ai/cordis-plugin-loader':
         optional: true
 
-  '@deepseek-ai/cosmokit@1.11.0':
-    resolution: {integrity: sha512-rknJba2sYuNTcLDb3GPAXctgCLjxvvzFRyRzIZBWBCfIcOstcS6qBtoCUdK6/aCueosGb5OLQylggwvvyIwjSg==}
+  '@deepseek-ai/cosmokit@1.11.1-alpha.1':
+    resolution: {integrity: sha512-sCxrkEcB6Hj3jcwrcx80yQOrDxs5uWxob78peqa5aw+O0gEbGbBlGoNXKyL/XRTNjcrxh2mO5pAVTOsg6iD0xA==}
 
-  '@deepseek-ai/dsh-client-ui-conversation@0.4.0-rc.1':
-    resolution: {integrity: sha512-MyRXGkxEyN9LIOLu3rcmiiepO4EzmOASLf5gtWGPKg7mbJOuMddSLQ9LT1K1gGc5+zy95I8pv3b5/mF9gSiASg==}
+  '@deepseek-ai/dsh-client-ui-conversation@0.4.1-alpha.1':
+    resolution: {integrity: sha512-KIQDU2ekHRaT2e7WkbsWZhDzdQWTXOe3wRpcV3OH5D7I5L6cH2mkAmh/lDlXj7oYL5IXZOuqQx6H5TTo55/RFg==}
     peerDependencies:
-      '@deepseek-ai/cordis': ~4.3.0
+      '@deepseek-ai/cordis': ~4.3.1-alpha.1
 
-  '@deepseek-ai/dsh-client-ui-renderer@0.4.0-rc.1':
-    resolution: {integrity: sha512-URRGM6PzWaL7kXK8Z063MovgcpbYQxqF/xgHXwBEaibfmxJ7MUqia99+32vaZryLckUMGRunTQpNmBEOgr5w7w==}
+  '@deepseek-ai/dsh-client-ui-renderer@0.4.1-alpha.1':
+    resolution: {integrity: sha512-Pf2zKCO2vqN2GtHXtPvfBvCgOPlQcO8O1B2iBUhOFjj+qq39spl5/4EJAGjZwn9TsQWvayDVBIUZqKqoZ3P89w==}
     peerDependencies:
-      '@deepseek-ai/cordis': ~4.3.0
+      '@deepseek-ai/cordis': ~4.3.1-alpha.1
 
-  '@deepseek-ai/dsh-client-ui-slots@0.4.0-rc.1':
-    resolution: {integrity: sha512-f9vfHlde/tCQP0lJW9ZzsLHxCRA6DW8hNL51fzVpkGSrMNNS0o4h1CL9qY8RMibu4BLT7o2Nm4k4PvuG4hm2ng==}
+  '@deepseek-ai/dsh-client-ui-slots@0.4.1-alpha.1':
+    resolution: {integrity: sha512-2huS2UsQZkwNVT9BM5Glz1zKqPNazboxJFHZ4pXCDu4bFmeAYm2MiaZj9Jss0rkKm2UrKcqoOuxm1VJLYXDyUQ==}
     peerDependencies:
-      '@deepseek-ai/cordis': ~4.3.0
+      '@deepseek-ai/cordis': ~4.3.1-alpha.1
 
-  '@deepseek-ai/schemastery@3.21.0':
-    resolution: {integrity: sha512-m0oiKPmVIQG/m4a7Q3sN4vkTkaznsJXpFivkQP6OISwXJeXwmgM8iKXSytjVkcll3Z0jotawav6ipnoKbzaLog==}
+  '@deepseek-ai/schemastery@3.21.1-alpha.1':
+    resolution: {integrity: sha512-XWpmH/dQ+BpjZKqwhdVTiS8agneL17Fgp7cSsfCAKa9Vp+VWDnoOGhKOjlWqY9Yi14bZz3ecOu+iCAYuJ3rmig==}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -384,72 +369,6 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  node-addon-native-custom-loader@0.1.10:
-    resolution: {integrity: sha512-azSNOM5duU5c1ZiwHRr18a5i9dPMUaRbTiYnQB/kUn19uz6JjyLoKHG2gIcbzoHcE+X7gM9W+/V4bzH4jYzTMA==}
-    engines: {node: '>=20'}
-
-  node-addon-require-builtin-darwin-arm64@0.1.10:
-    resolution: {integrity: sha512-ioP4PJOTwdDwnank1VYXhjb+DGMbiCz2aEw3TSKOA93gZP4x9aJtnj53qLG459hIfMj2tBUX2cXjbc99/hjHeQ==}
-    engines: {node: '>=20'}
-    cpu: [arm64]
-    os: [darwin]
-
-  node-addon-require-builtin-darwin-x64@0.1.10:
-    resolution: {integrity: sha512-0NmFhGQW4ooqZ5PUwufFAeAI8wCs+P5DVwdQS5m7nWdwvxzh5kQlAbxN3i3JEh1rOCAgmIhayoAJS4tHnNKVbA==}
-    engines: {node: '>=20'}
-    cpu: [x64]
-    os: [darwin]
-
-  node-addon-require-builtin-linux-arm64-gnu@0.1.10:
-    resolution: {integrity: sha512-1p4/Rmsy3Ry8zfMnpw6SIxmlbMXO8syFhxiPKgODb28Obb7OpsRNJnrOCRIn/r+WUBgX4dvXVp2A6CeeevxDgA==}
-    engines: {node: '>=20'}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
-
-  node-addon-require-builtin-linux-arm64-musl@0.1.10:
-    resolution: {integrity: sha512-wGNyRGhIptURcL51eMtwdm3c5qHkahD/gLiPd9iJzcR5BP0krmZz19ayNqKjSAWz0pqvtURItV1fGytsxLiIhg==}
-    engines: {node: '>=20'}
-    cpu: [arm64]
-    os: [linux]
-    libc: [musl]
-
-  node-addon-require-builtin-linux-x64-gnu@0.1.10:
-    resolution: {integrity: sha512-56djgaTd3gHJAbt0Cs26EZJdE3Op+ZOAO0yRQodU3ncld9GwCdjTE9TWeIjPYNXQY2pVl8K+sVdzbSUaOGxVDg==}
-    engines: {node: '>=20'}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
-
-  node-addon-require-builtin-linux-x64-musl@0.1.10:
-    resolution: {integrity: sha512-I9JAS0zhtX7Ch5GGrj5lzAS6eHda8tHyOv9h+TBQcOl65j/qzjD4mIhQcny9zSpjZehU3bDEPP1gT+cOWv+g+g==}
-    engines: {node: '>=20'}
-    cpu: [x64]
-    os: [linux]
-    libc: [musl]
-
-  node-addon-require-builtin-win32-arm64-msvc@0.1.10:
-    resolution: {integrity: sha512-KbAyauCiw1Sdbc3Y/yUcNrjfbc08cQ7dizWqUdcfrko6EhX5fS5Yk1g/2DXc4U/DvCfL8ShFBwk9mkGpZ3ZDfg==}
-    engines: {node: '>=20'}
-    cpu: [arm64]
-    os: [win32]
-
-  node-addon-require-builtin-win32-ia32-msvc@0.1.10:
-    resolution: {integrity: sha512-ChwIG0HLO7HHmr9NwTYvP9j8qlOpC+kpHmH+qguxdBu+0OMK1DUeneJMIZbBFvSebt1Jk3udkaC2RNzVEt4RVg==}
-    engines: {node: '>=20 <23'}
-    cpu: [ia32]
-    os: [win32]
-
-  node-addon-require-builtin-win32-x64-msvc@0.1.10:
-    resolution: {integrity: sha512-c1LTohiRnMpra5fT+1ulrvfnYW9OjypVuydPDHGZ+sShUkF2WllRr32FvyqVBp8iUr3oxge8rhqKmHm8XcqItA==}
-    engines: {node: '>=20'}
-    cpu: [x64]
-    os: [win32]
-
-  node-addon-require-builtin@0.1.10:
-    resolution: {integrity: sha512-oSie9nna4k7/4GVGaLdHeHjZZ16KB5OQa0VnQ8vfIl83c0x6swZrmAqMih6RWq/9/7AdYnuuMXriQndymDEyyA==}
-    engines: {node: '>=20'}
-
   nwsapi@2.2.28:
     resolution: {integrity: sha512-IlVB7OS7qrOsVYlpnFIkETjMwT9jwvmocJmmM+GZU/PAB3uGi9Ezd7vcWhWBUnSc0ya4ppmQITOyP1ez9gg8cg==}
 
@@ -548,11 +467,6 @@ packages:
   xmlchars@2.2.0:
     resolution: {integrity: sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw==}
 
-  yaml@2.9.1:
-    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
-    engines: {node: '>= 14.6'}
-    hasBin: true
-
 snapshots:
 
   '@asamuzakjp/css-color@3.2.0':
@@ -583,49 +497,29 @@ snapshots:
 
   '@csstools/css-tokenizer@3.0.4': {}
 
-  '@deepseek-ai/cordis-plugin-include@1.3.0(@deepseek-ai/cordis-plugin-loader@1.3.0)(@deepseek-ai/cordis@4.3.0)':
+  '@deepseek-ai/cordis@4.3.1-alpha.1':
     dependencies:
-      '@deepseek-ai/cordis': 4.3.0(@deepseek-ai/cordis-plugin-include@1.3.0)(@deepseek-ai/cordis-plugin-loader@1.3.0)
-      '@deepseek-ai/cordis-plugin-loader': 1.3.0(@deepseek-ai/cordis@4.3.0)(node-addon-require-builtin@0.1.10)
-      '@deepseek-ai/cosmokit': 1.11.0
-      yaml: 2.9.1
-    optional: true
-
-  '@deepseek-ai/cordis-plugin-loader@1.3.0(@deepseek-ai/cordis@4.3.0)(node-addon-require-builtin@0.1.10)':
-    dependencies:
-      '@deepseek-ai/cordis': 4.3.0(@deepseek-ai/cordis-plugin-include@1.3.0)(@deepseek-ai/cordis-plugin-loader@1.3.0)
-      '@deepseek-ai/cosmokit': 1.11.0
-      '@deepseek-ai/schemastery': 3.21.0
-    optionalDependencies:
-      node-addon-require-builtin: 0.1.10
-    optional: true
-
-  '@deepseek-ai/cordis@4.3.0(@deepseek-ai/cordis-plugin-include@1.3.0)(@deepseek-ai/cordis-plugin-loader@1.3.0)':
-    dependencies:
-      '@deepseek-ai/cosmokit': 1.11.0
+      '@deepseek-ai/cosmokit': 1.11.1-alpha.1
       '@standard-schema/spec': 1.1.0
-    optionalDependencies:
-      '@deepseek-ai/cordis-plugin-include': 1.3.0(@deepseek-ai/cordis-plugin-loader@1.3.0)(@deepseek-ai/cordis@4.3.0)
-      '@deepseek-ai/cordis-plugin-loader': 1.3.0(@deepseek-ai/cordis@4.3.0)(node-addon-require-builtin@0.1.10)
 
-  '@deepseek-ai/cosmokit@1.11.0': {}
+  '@deepseek-ai/cosmokit@1.11.1-alpha.1': {}
 
-  '@deepseek-ai/dsh-client-ui-conversation@0.4.0-rc.1(@deepseek-ai/cordis@4.3.0)':
+  '@deepseek-ai/dsh-client-ui-conversation@0.4.1-alpha.1(@deepseek-ai/cordis@4.3.1-alpha.1)':
     dependencies:
-      '@deepseek-ai/cordis': 4.3.0(@deepseek-ai/cordis-plugin-include@1.3.0)(@deepseek-ai/cordis-plugin-loader@1.3.0)
-      '@deepseek-ai/schemastery': 3.21.0
+      '@deepseek-ai/cordis': 4.3.1-alpha.1
+      '@deepseek-ai/schemastery': 3.21.1-alpha.1
 
-  '@deepseek-ai/dsh-client-ui-renderer@0.4.0-rc.1(@deepseek-ai/cordis@4.3.0)':
+  '@deepseek-ai/dsh-client-ui-renderer@0.4.1-alpha.1(@deepseek-ai/cordis@4.3.1-alpha.1)':
     dependencies:
-      '@deepseek-ai/cordis': 4.3.0(@deepseek-ai/cordis-plugin-include@1.3.0)(@deepseek-ai/cordis-plugin-loader@1.3.0)
+      '@deepseek-ai/cordis': 4.3.1-alpha.1
 
-  '@deepseek-ai/dsh-client-ui-slots@0.4.0-rc.1(@deepseek-ai/cordis@4.3.0)':
+  '@deepseek-ai/dsh-client-ui-slots@0.4.1-alpha.1(@deepseek-ai/cordis@4.3.1-alpha.1)':
     dependencies:
-      '@deepseek-ai/cordis': 4.3.0(@deepseek-ai/cordis-plugin-include@1.3.0)(@deepseek-ai/cordis-plugin-loader@1.3.0)
+      '@deepseek-ai/cordis': 4.3.1-alpha.1
 
-  '@deepseek-ai/schemastery@3.21.0':
+  '@deepseek-ai/schemastery@3.21.1-alpha.1':
     dependencies:
-      '@deepseek-ai/cosmokit': 1.11.0
+      '@deepseek-ai/cosmokit': 1.11.1-alpha.1
       '@standard-schema/spec': 1.1.0
 
   '@esbuild/aix-ppc64@0.28.2':
@@ -832,69 +726,6 @@ snapshots:
 
   ms@2.1.3: {}
 
-  node-addon-native-custom-loader@0.1.10:
-    optional: true
-
-  node-addon-require-builtin-darwin-arm64@0.1.10:
-    dependencies:
-      node-addon-native-custom-loader: 0.1.10
-    optional: true
-
-  node-addon-require-builtin-darwin-x64@0.1.10:
-    dependencies:
-      node-addon-native-custom-loader: 0.1.10
-    optional: true
-
-  node-addon-require-builtin-linux-arm64-gnu@0.1.10:
-    dependencies:
-      node-addon-native-custom-loader: 0.1.10
-    optional: true
-
-  node-addon-require-builtin-linux-arm64-musl@0.1.10:
-    dependencies:
-      node-addon-native-custom-loader: 0.1.10
-    optional: true
-
-  node-addon-require-builtin-linux-x64-gnu@0.1.10:
-    dependencies:
-      node-addon-native-custom-loader: 0.1.10
-    optional: true
-
-  node-addon-require-builtin-linux-x64-musl@0.1.10:
-    dependencies:
-      node-addon-native-custom-loader: 0.1.10
-    optional: true
-
-  node-addon-require-builtin-win32-arm64-msvc@0.1.10:
-    dependencies:
-      node-addon-native-custom-loader: 0.1.10
-    optional: true
-
-  node-addon-require-builtin-win32-ia32-msvc@0.1.10:
-    dependencies:
-      node-addon-native-custom-loader: 0.1.10
-    optional: true
-
-  node-addon-require-builtin-win32-x64-msvc@0.1.10:
-    dependencies:
-      node-addon-native-custom-loader: 0.1.10
-    optional: true
-
-  node-addon-require-builtin@0.1.10:
-    dependencies:
-      node-addon-native-custom-loader: 0.1.10
-    optionalDependencies:
-      node-addon-require-builtin-darwin-arm64: 0.1.10
-      node-addon-require-builtin-darwin-x64: 0.1.10
-      node-addon-require-builtin-linux-arm64-gnu: 0.1.10
-      node-addon-require-builtin-linux-arm64-musl: 0.1.10
-      node-addon-require-builtin-linux-x64-gnu: 0.1.10
-      node-addon-require-builtin-linux-x64-musl: 0.1.10
-      node-addon-require-builtin-win32-arm64-msvc: 0.1.10
-      node-addon-require-builtin-win32-ia32-msvc: 0.1.10
-      node-addon-require-builtin-win32-x64-msvc: 0.1.10
-    optional: true
-
   nwsapi@2.2.28: {}
 
   parse5@7.3.0:
@@ -962,6 +793,3 @@ snapshots:
   xml-name-validator@5.0.0: {}
 
   xmlchars@2.2.0: {}
-
-  yaml@2.9.1:
-    optional: true

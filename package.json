@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-session-fade",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "description": "When you switch sessions, the new conversation fades in.",
   "type": "module",
@@ -36,7 +36,7 @@
     "CHANGELOG.md"
   ],
   "engines": {
-    "dsh": ">=0.4.0-rc.1 <0.4.1-0"
+    "dsh": ">=0.4.1-alpha.1 <0.4.2-0"
   },
   "dsh": {
     "bundle": {
@@ -61,10 +61,10 @@
     "check": "pnpm run build:tools && pnpm run test:unit && pnpm run typecheck && node scripts/build.mjs --check && node scripts/sync-types.mjs --check"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.3.0",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-slots": "0.4.0-rc.1",
+    "@deepseek-ai/cordis": "4.3.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.4.1-alpha.1",
     "@miorin/dsh-plugin-test-kit": "0.1.1",
     "@types/node": "22.20.5",
     "@types/react": "19.3.3",
