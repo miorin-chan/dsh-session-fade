@@ -25,6 +25,6 @@ The fade skips the home screen, embedded conversations, other views and updates 
 It also skips messages that take more than three seconds to appear and respects the system's reduced motion preference.
 The plugin runs locally and makes no model or network requests.
 
-Run `npm test` to build and test a checkout, then `npm run check` inside DSH to verify the artifacts and types.
+Run `pnpm test` to build and test a checkout, then `pnpm run check` inside DSH to verify the artifacts and types.
 
 [Project documentation](docs/README.md)
